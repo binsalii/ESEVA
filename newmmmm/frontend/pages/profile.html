@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Akshaya</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .profile-header {
+            background: linear-gradient(135deg, #006B7D, #005661);
+            color: white;
+            padding: 2rem 0;
+            border-radius: 10px 10px 0 0;
+        }
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+        }
+        .stats-card {
+            border-left: 4px solid #006B7D;
+        }
+        .appointment-card {
+            transition: all 0.3s ease;
+        }
+        .appointment-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .status-badge {
+            font-size: 0.8em;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-container"></div>
+    <div class="main-container">
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-2 text-center">
+                        <img src="../images/logo.jpeg" alt="Profile Picture" class="profile-pic" id="profileImage">
+                        <div class="mt-2">
+                            <button class="btn btn-sm btn-light" onclick="editProfilePicture()">
+                                <i class="fas fa-camera me-1"></i>Edit
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h2 id="userFullName">John Doe</h2>
+                        <p class="mb-1"><i class="fas fa-user me-2"></i>User ID: <span id="userId">AKSH20241015001</span></p>
+                        <p class="mb-1"><i class="fas fa-envelope me-2"></i>Email: <span id="userEmail">john.doe@example.com</span></p>
+                        <p class="mb-0"><i class="fas fa-phone me-2"></i>Phone: <span id="userPhone">+91 9876543210</span></p>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <a href="book-slot.html" class="btn btn-light me-2">
+                            <i class="fas fa-calendar-plus me-1"></i>Book Slot
+                        </a>
+                        <button class="btn btn-outline-light me-2" onclick="editProfile()">
+                            <i class="fas fa-edit me-1"></i>Edit Profile
+                        </button>
+                        <button class="btn btn-light" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-1"></i>Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mt-4">
+            <!-- Stats Cards -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="card stats-card">
+                        <div class="card-body">
+                            <h5 class="card-title">Total Applications</h5>
+                            <h2 class="text-primary">12</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stats-card">
+                        <div class="card-body">
+                            <h5 class="card-title">Pending</h5>
+                            <h2 class="text-warning">3</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stats-card">
+                        <div class="card-body">
+                            <h5 class="card-title">Approved</h5>
+                            <h2 class="text-success">8</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stats-card">
+                        <div class="card-body">
+                            <h5 class="card-title">Upcoming Slots</h5>
+                            <h2 class="text-info">2</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Recent Updates -->
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fas fa-bell me-2"></i>Recent Updates</h5>
+                            </div>
+                            <div class="card-body" id="recentUpdatesContainer">
+                                <!-- Filled dynamically from user's applications -->
+                            </div>
+                        </div>
+                    </div>
+
+                <!-- Upcoming Slots -->
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>Upcoming Slots</h5>
+                        </div>
+                        <div class="card-body" id="upcomingSlotsContainer">
+                            <!-- Filled dynamically from user's applications -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Application History -->
+            <div class="card mt-4">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="fas fa-history me-2"></i>Application History</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped" id="applicationHistoryTable">
+                            <thead>
+                                <tr>
+                                    <th>Application ID</th>
+                                    <th>Service</th>
+                                    <th>Applied Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Filled dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back to Home -->
+            <div class="text-center mt-4 mb-4">
+                <a href="../index.html" class="btn btn-outline-secondary">
+                    <i class="fas fa-home me-2"></i>Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Details Modal -->
+    <div class="modal fade" id="bookingDetailsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="bookingDetailsTitle">Booking Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="bookingDetailsBody">
+                    <!-- Populated dynamically -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load user data from localStorage (set after login/signup) or fall back to mock
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+        });
+
+        function loadUserData() {
+            let userData = {
+                fullName: "John Doe",
+                userId: "AKSH20241015001",
+                email: "john.doe@example.com",
+                phone: "+91 9876543210",
+                aadhaar: "123456789012",
+                address: "123 Main Street, Trivandrum, Kerala",
+                district: "tvm",
+                pincode: "695001"
+            };
+
+            try {
+                const stored = localStorage.getItem('user');
+                if (stored) {
+                    const parsed = JSON.parse(stored);
+                    // Merge stored values into default object
+                    userData = {
+                        ...userData,
+                        fullName: parsed.fullName || parsed.name || userData.fullName,
+                        userId: parsed.userId || parsed.id || userData.userId,
+                        email: parsed.email || userData.email,
+                        phone: parsed.phone || userData.phone,
+                        aadhaar: parsed.aadhaar || userData.aadhaar,
+                        address: parsed.address || userData.address,
+                        district: parsed.district || userData.district,
+                        pincode: parsed.pincode || userData.pincode
+                    };
+                }
+            } catch (e) {
+                console.warn('Failed to parse stored user, using defaults', e);
+            }
+
+            document.getElementById('userFullName').textContent = userData.fullName;
+            document.getElementById('userId').textContent = userData.userId;
+            document.getElementById('userEmail').textContent = userData.email;
+            document.getElementById('userPhone').textContent = userData.phone;
+            // set profile image if stored
+            try {
+                const stored = JSON.parse(localStorage.getItem('user') || '{}');
+                if (stored.profileImage) {
+                    document.getElementById('profileImage').src = stored.profileImage;
+                }
+            } catch (e) {
+                // ignore
+            }
+        }
+
+        function editProfile() {
+            // Redirect to edit profile page or open modal
+            alert('Edit profile functionality would open here');
+            // In actual implementation, this would open an edit form or redirect to edit page
+        }
+
+        function editProfilePicture() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        document.getElementById('profileImage').src = e.target.result;
+                        // Optionally persist profile picture to localStorage for this demo
+                        try {
+                            const stored = JSON.parse(localStorage.getItem('user') || '{}');
+                            stored.profileImage = e.target.result;
+                            localStorage.setItem('user', JSON.stringify(stored));
+                        } catch (err) {
+                            // ignore
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        }
+
+        function logout() {
+            // Clear auth tokens and logged in flag. Keep 'registered' so user doesn't lose account.
+            localStorage.removeItem('token');
+            localStorage.setItem('loggedIn', 'false');
+            // Optionally remove current 'user' to force fresh login; here we keep it but you can remove if desired
+            // localStorage.removeItem('user');
+            // Notify header and redirect to login page
+            window.dispatchEvent(new Event('authChanged'));
+            window.location.href = 'login.html';
+        }
+
+        // Load applications for current user and render profile sections
+        document.addEventListener('DOMContentLoaded', function() {
+            renderApplications();
+        });
+
+        function renderApplications() {
+            try {
+                const user = JSON.parse(localStorage.getItem('user') || '{}');
+                const userId = user.userId || user.id;
+                const appsRaw = localStorage.getItem('applications');
+                const apps = appsRaw ? JSON.parse(appsRaw) : [];
+                const myApps = apps.filter(a => a.userId === userId).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+                // Update stats
+                document.querySelector('.stats-card:nth-child(1) .text-primary').textContent = myApps.length;
+                // Recompute statuses based on date: past dates are 'Finished'
+                const nowDate = new Date();
+                myApps.forEach(a => {
+                    try {
+                        const appDate = new Date(a.date);
+                        if (appDate < new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate())) {
+                            a.status = 'Finished';
+                        }
+                    } catch (e) {}
+                });
+
+                const pendingCount = myApps.filter(a => a.status === 'Pending').length;
+                const approvedCount = myApps.filter(a => a.status === 'Approved' || a.status === 'Confirmed').length;
+                const upcomingCount = myApps.filter(a => {
+                    const d = new Date(a.date);
+                    return d >= new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate()) && (a.status !== 'Finished');
+                }).length;
+                document.querySelectorAll('.stats-card .text-warning')[0].textContent = pendingCount;
+                document.querySelectorAll('.stats-card .text-success')[0].textContent = approvedCount;
+                document.querySelectorAll('.stats-card .text-info')[0].textContent = upcomingCount;
+
+                // Recent updates (most recent 3)
+                const recentContainer = document.getElementById('recentUpdatesContainer');
+                recentContainer.innerHTML = '';
+                myApps.slice(0,3).forEach(a => {
+                    const timeAgo = timeSince(new Date(a.createdAt));
+                    const el = document.createElement('div');
+                    el.className = 'update-item mb-3';
+                    el.innerHTML = `
+                        <div class="d-flex justify-content-between">
+                            <strong>${a.service} - ${a.status}</strong>
+                            <small class="text-muted">${timeAgo}</small>
+                        </div>
+                        <p class="mb-0">Your booking for ${a.service} on ${a.date} at ${a.time} (${a.centre})</p>
+                    `;
+                    // Add cancel/reschedule buttons for upcoming or confirmed bookings
+                    const buttonsDiv = document.createElement('div');
+                    buttonsDiv.className = 'mt-2';
+                    if (a.status !== 'Finished') {
+                        const cancelBtn = document.createElement('button');
+                        cancelBtn.className = 'btn btn-sm btn-outline-danger me-2';
+                        cancelBtn.textContent = 'Cancel';
+                        cancelBtn.onclick = function() { if (confirm('Cancel this booking?')) cancelApplication(a.id); };
+
+                        const rescheduleBtn = document.createElement('button');
+                        rescheduleBtn.className = 'btn btn-sm btn-outline-secondary';
+                        rescheduleBtn.textContent = 'Reschedule';
+                        rescheduleBtn.onclick = function() { rescheduleApplication(a.id); };
+
+                        buttonsDiv.appendChild(cancelBtn);
+                        buttonsDiv.appendChild(rescheduleBtn);
+                        el.appendChild(buttonsDiv);
+                    }
+                    recentContainer.appendChild(el);
+                });
+
+                // Upcoming slots
+                const upcomingContainer = document.getElementById('upcomingSlotsContainer');
+                upcomingContainer.innerHTML = '';
+                const upcoming = myApps.filter(a => new Date(a.date) >= new Date()).slice(0,5);
+                if (upcoming.length === 0) {
+                    upcomingContainer.innerHTML = '<p class="text-muted mb-0">No upcoming slots.</p>';
+                } else {
+                    upcoming.forEach(a => {
+                        const card = document.createElement('div');
+                        card.className = 'appointment-card card mb-3';
+                        card.innerHTML = `
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="card-title">${a.service}</h6>
+                                        <p class="mb-1"><i class="fas fa-calendar me-2"></i>${a.date}</p>
+                                        <p class="mb-1"><i class="fas fa-clock me-2"></i>${a.time}</p>
+                                        <p class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>${a.centre}</p>
+                                    </div>
+                                    <span class="badge ${a.status === 'Confirmed' || a.status === 'Approved' ? 'bg-primary' : 'bg-warning'} status-badge">${a.status}</span>
+                                </div>
+                            </div>
+                        `;
+                        // Add cancel/reschedule inside each upcoming card
+                        if (a.status !== 'Finished') {
+                            const btnGroup = document.createElement('div');
+                            btnGroup.className = 'mt-3';
+                            btnGroup.innerHTML = `
+                                <button class="btn btn-sm btn-danger me-2">Cancel</button>
+                                <button class="btn btn-sm btn-secondary">Reschedule</button>
+                            `;
+                            const cancelButton = btnGroup.querySelector('.btn-danger');
+                            const rescheduleButton = btnGroup.querySelector('.btn-secondary');
+                            cancelButton.onclick = function() { if (confirm('Cancel this booking?')) cancelApplication(a.id); };
+                            rescheduleButton.onclick = function() { rescheduleApplication(a.id); };
+                            card.querySelector('.card-body').appendChild(btnGroup);
+                        }
+                        upcomingContainer.appendChild(card);
+                    });
+                }
+
+                // Application history table
+                const tableBody = document.querySelector('#applicationHistoryTable tbody');
+                tableBody.innerHTML = '';
+                if (myApps.length === 0) {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = '<td colspan="5" class="text-center text-muted">No applications found. Book a slot to create one.</td>';
+                    tableBody.appendChild(tr);
+                } else {
+                    myApps.forEach(a => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td>${a.id}</td>
+                            <td>${a.service}</td>
+                            <td>${a.date}</td>
+                            <td><span class="badge ${a.status === 'Confirmed' || a.status === 'Approved' ? 'bg-success' : (a.status === 'Finished' ? 'bg-secondary' : 'bg-warning')}">${a.status}</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary me-2" onclick="viewApplication('${a.id}')">View</button>
+                                ${a.status !== 'Finished' ? `<button class="btn btn-sm btn-outline-danger me-2" onclick="cancelApplication('${a.id}')">Cancel</button>
+                                <button class="btn btn-sm btn-outline-secondary" onclick="rescheduleApplication('${a.id}')">Reschedule</button>` : ''}
+                            </td>
+                        `;
+                        tableBody.appendChild(tr);
+                    });
+                }
+
+            } catch (e) {
+                console.error('Failed to render applications', e);
+            }
+        }
+
+        function timeSince(date) {
+            const seconds = Math.floor((new Date() - date) / 1000);
+            let interval = Math.floor(seconds / 31536000);
+            if (interval >= 1) return interval + ' year' + (interval > 1 ? 's' : '') + ' ago';
+            interval = Math.floor(seconds / 2592000);
+            if (interval >= 1) return interval + ' month' + (interval > 1 ? 's' : '') + ' ago';
+            interval = Math.floor(seconds / 86400);
+            if (interval >= 1) return interval + ' day' + (interval > 1 ? 's' : '') + ' ago';
+            interval = Math.floor(seconds / 3600);
+            if (interval >= 1) return interval + ' hour' + (interval > 1 ? 's' : '') + ' ago';
+            interval = Math.floor(seconds / 60);
+            if (interval >= 1) return interval + ' minute' + (interval > 1 ? 's' : '') + ' ago';
+            return 'just now';
+        }
+
+        // Example function to handle application viewing
+        function viewApplication(appId) {
+            try {
+                const apps = JSON.parse(localStorage.getItem('applications') || '[]');
+                const app = apps.find(a => a.id === appId);
+                if (!app) return alert('Application not found');
+
+                // Try fetching service details from backend first
+                const serviceId = app.serviceId;
+                const showModal = async () => {
+                    let docs = [];
+                    try {
+                        const res = await fetch(`http://localhost:8080/services/${serviceId}`);
+                        if (res.ok) {
+                            const data = await res.json();
+                            docs = JSON.parse(data.documentsRequired || '[]');
+                        }
+                    } catch (e) {
+                        // fallback to service info from localStorage if present
+                        try {
+                            const services = JSON.parse(localStorage.getItem('servicesData') || '[]');
+                            const s = services.find(x => x.id == serviceId);
+                            if (s) docs = JSON.parse(s.documentsRequired || '[]');
+                        } catch (ee) {}
+                    }
+
+                    const body = document.getElementById('bookingDetailsBody');
+                    body.innerHTML = `
+                        <div>
+                            <p><strong>Booking ID:</strong> ${app.id}</p>
+                            <p><strong>Service:</strong> ${app.service}</p>
+                            <p><strong>Centre:</strong> ${app.centre}</p>
+                            <p><strong>Date:</strong> ${app.date}</p>
+                            <p><strong>Time:</strong> ${app.time}</p>
+                            <hr />
+                            <h6>Required Documents</h6>
+                            <ul>
+                                ${docs.map(d => `<li>${d}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `;
+
+                    const modalEl = document.getElementById('bookingDetailsModal');
+                    const modal = new bootstrap.Modal(modalEl);
+                    modal.show();
+                };
+
+                showModal();
+            } catch (e) {
+                console.error('Error viewing application', e);
+                alert('Failed to open booking details');
+            }
+        }
+
+        // Cancel application: remove it from localStorage and refresh UI
+        function cancelApplication(appId) {
+            try {
+                let apps = JSON.parse(localStorage.getItem('applications') || '[]');
+                const index = apps.findIndex(a => a.id === appId);
+                if (index === -1) return alert('Application not found');
+                apps.splice(index, 1);
+                localStorage.setItem('applications', JSON.stringify(apps));
+                alert('Booking cancelled');
+                renderApplications();
+            } catch (e) {
+                console.error('Cancel failed', e);
+                alert('Failed to cancel booking');
+            }
+        }
+
+        // Reschedule: navigate to book-slot page with reschedule param
+        function rescheduleApplication(appId) {
+            // send user to book-slot with reschedule query
+            window.location.href = `book-slot.html?reschedule=${encodeURIComponent(appId)}`;
+        }
+    </script>
+</body>
+</html>

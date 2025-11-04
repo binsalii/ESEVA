@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Akshaya</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .login-option {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .login-option:hover {
+            border-color: #007bff;
+            background-color: #f8f9fa;
+        }
+        .login-option.selected {
+            border-color: #007bff;
+            background-color: #e7f1ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-container"></div>
+    <div class="main-container">
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="form-container">
+                        <div class="text-center mb-4">
+                            <img src="../images/logo.jpeg" alt="Akshaya Logo" class="mb-3" style="height: 60px;">
+                            <h2>Welcome Back</h2>
+                            <p class="text-muted">Sign in to your Akshaya account</p>
+                        </div>
+
+                        <!-- Login Method Selection -->
+                        <div class="mb-4">
+                            <label class="form-label mb-3"><strong>Choose Login Method:</strong></label>
+                            <div class="login-option" onclick="selectLoginMethod('email')" id="emailOption">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="loginMethod" id="emailMethod">
+                                    <label class="form-check-label" for="emailMethod">
+                                        <i class="fas fa-envelope me-2"></i>Login with Email
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="login-option" onclick="selectLoginMethod('phone')" id="phoneOption">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="loginMethod" id="phoneMethod">
+                                    <label class="form-check-label" for="phoneMethod">
+                                        <i class="fas fa-phone me-2"></i>Login with Phone Number
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Login Form -->
+                        <form id="loginForm">
+                            <!-- Email Login Fields -->
+                            <div id="emailFields" style="display: none;">
+                                <div class="mb-3">
+                                    <label for="loginEmail" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="loginEmail" placeholder="Enter your email">
+                                </div>
+                            </div>
+
+                            <!-- Phone Login Fields -->
+                            <div id="phoneFields" style="display: none;">
+                                <div class="mb-3">
+                                    <label for="loginPhone" class="form-label">Phone Number</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">+91</span>
+                                        <input type="tel" class="form-control" id="loginPhone" placeholder="Enter your phone number">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Common Fields -->
+                            <div class="mb-3">
+                                <label for="loginPassword" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password">
+                            </div>
+
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="rememberMe">
+                                <label class="form-check-label" for="rememberMe">Remember me</label>
+                            </div>
+
+                            <div class="d-grid gap-2 mb-3">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                                </button>
+                            </div>
+
+                            <div class="text-center">
+                                <a href="forgot-password.html" class="text-decoration-none">Forgot your password?</a>
+                            </div>
+                        </form>
+
+                        <div class="text-center mt-4">
+                            <p>Don't have an account? <a href="signup.html" class="text-decoration-none">Sign up here</a></p>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <a href="../index.html" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Home
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let selectedMethod = '';
+
+        function selectLoginMethod(method) {
+            selectedMethod = method;
+            
+            // Update UI
+            document.getElementById('emailOption').classList.remove('selected');
+            document.getElementById('phoneOption').classList.remove('selected');
+            document.getElementById('emailFields').style.display = 'none';
+            document.getElementById('phoneFields').style.display = 'none';
+            
+            if (method === 'email') {
+                document.getElementById('emailOption').classList.add('selected');
+                document.getElementById('emailMethod').checked = true;
+                document.getElementById('emailFields').style.display = 'block';
+            } else {
+                document.getElementById('phoneOption').classList.add('selected');
+                document.getElementById('phoneMethod').checked = true;
+                document.getElementById('phoneFields').style.display = 'block';
+            }
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!selectedMethod) {
+                alert('Please select a login method');
+                return;
+            }
+            
+            let identifier = '';
+            if (selectedMethod === 'email') {
+                identifier = document.getElementById('loginEmail').value;
+                if (!identifier) {
+                    alert('Please enter your email address');
+                    return;
+                }
+            } else {
+                identifier = document.getElementById('loginPhone').value;
+                if (!identifier) {
+                    alert('Please enter your phone number');
+                    return;
+                }
+            }
+            
+            const password = document.getElementById('loginPassword').value;
+            if (!password) {
+                alert('Please enter your password');
+                return;
+            }
+            
+            try {
+                // Show loading state
+                const submitBtn = document.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Signing In...';
+                submitBtn.disabled = true;
+                
+                // Call login API
+                const response = await fetch('http://localhost:8080/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        identifier: identifier,
+                        password: password,
+                        loginMethod: selectedMethod
+                    })
+                });
+                
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || 'Login failed');
+                }
+                
+                const data = await response.json();
+                
+                // Store token and user data
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('user', JSON.stringify({
+                    id: data.id,
+                    userId: data.userId,
+                    fullName: data.fullName,
+                    email: data.email,
+                    phone: data.phone
+                }));
+                localStorage.setItem('loggedIn', 'true');
+                // Notify header to refresh
+                window.dispatchEvent(new Event('authChanged'));
+                
+                // Redirect to redirect param if present
+                const params = new URLSearchParams(window.location.search);
+                const redirect = params.get('redirect');
+                if (redirect) {
+                    window.location.href = decodeURIComponent(redirect);
+                } else {
+                    window.location.href = 'profile.html';
+                }
+                
+            } catch (error) {
+                console.error('Login error:', error);
+                // Try local fallback: check users saved in localStorage under 'localUsers'
+                const identifierValue = identifier;
+                const localUsersStr = localStorage.getItem('localUsers');
+                let matched = null;
+                if (localUsersStr) {
+                    try {
+                        const localUsers = JSON.parse(localUsersStr);
+                        matched = localUsers.find(u => (u.email === identifierValue || u.phone === identifierValue || u.userId === identifierValue) && u.password === password);
+                    } catch (e) {
+                        console.warn('localUsers parse error', e);
+                    }
+                }
+
+                if (matched) {
+                    // Simulate successful login
+                    localStorage.setItem('user', JSON.stringify(matched));
+                    localStorage.setItem('loggedIn', 'true');
+                    // Notify header to refresh
+                    window.dispatchEvent(new Event('authChanged'));
+                    // redirect if supplied
+                    const params = new URLSearchParams(window.location.search);
+                    const redirect = params.get('redirect');
+                    if (redirect) {
+                        window.location.href = decodeURIComponent(redirect);
+                    } else {
+                        window.location.href = 'profile.html';
+                    }
+                    return;
+                }
+
+                alert('Login failed: ' + error.message + '\nIf you recently registered using the site without a backend, try registering again or check your credentials.');
+            } finally {
+                // Reset button state
+                const submitBtn = document.querySelector('button[type="submit"]');
+                submitBtn.innerHTML = '<i class="fas fa-sign-in-alt me-2"></i>Sign In';
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Auto-select email method on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            selectLoginMethod('email');
+        });
+    </script>
+</body>
+</html>

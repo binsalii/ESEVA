@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - Akshaya</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="background-container"></div>
+    <div class="main-container">
+        <div class="container py-5">
+            <div class="card mx-auto" style="max-width:700px;">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Edit Profile</h5>
+                </div>
+                <div class="card-body">
+                    <form id="editProfileForm">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="fullName" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone</label>
+                            <input type="text" id="phone" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Address</label>
+                            <textarea id="address" class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">District</label>
+                            <input type="text" id="district" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Pincode</label>
+                            <input type="text" id="pincode" class="form-control">
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <a href="profile.html" class="btn btn-outline-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                const stored = JSON.parse(localStorage.getItem('user') || '{}');
+                document.getElementById('fullName').value = stored.fullName || stored.name || '';
+                document.getElementById('email').value = stored.email || '';
+                document.getElementById('phone').value = stored.phone || '';
+                document.getElementById('address').value = stored.address || '';
+                document.getElementById('district').value = stored.district || '';
+                document.getElementById('pincode').value = stored.pincode || '';
+            } catch (e) {}
+
+            document.getElementById('editProfileForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const payload = {
+                    fullName: document.getElementById('fullName').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    address: document.getElementById('address').value.trim(),
+                    district: document.getElementById('district').value.trim(),
+                    pincode: document.getElementById('pincode').value.trim()
+                };
+
+                // Attempt to call backend update endpoint (fallback to localStorage)
+                try {
+                    const token = localStorage.getItem('token');
+                    if (token) {
+                        const res = await fetch('http://localhost:8080/users', {
+                            method: 'PUT',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': `Bearer ${token}`
+                            },
+                            body: JSON.stringify(payload)
+                        });
+                        if (!res.ok) throw new Error('Server update failed');
+                        const updated = await res.json();
+                        // Save to localStorage as well
+                        localStorage.setItem('user', JSON.stringify({ ...JSON.parse(localStorage.getItem('user')||'{}'), ...updated }));
+                        alert('Profile updated successfully');
+                        window.dispatchEvent(new Event('authChanged'));
+                        window.location.href = 'profile.html';
+                        return;
+                    }
+                } catch (err) {
+                    console.warn('Backend update failed, saving locally', err);
+                }
+
+                // Save locally as fallback
+                try {
+                    const existing = JSON.parse(localStorage.getItem('user') || '{}');
+                    const merged = { ...existing, ...payload };
+                    localStorage.setItem('user', JSON.stringify(merged));
+                    alert('Profile updated (saved locally)');
+                    window.dispatchEvent(new Event('authChanged'));
+                    window.location.href = 'profile.html';
+                } catch (e) {
+                    alert('Failed to save profile');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

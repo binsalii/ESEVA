@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Slot - Akshaya</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .service-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .time-slot {
+            padding: 10px 15px;
+            margin: 5px;
+            border: 2px solid #e9ecef;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .time-slot:hover {
+            border-color: #007bff;
+            background-color: #f8f9fa;
+        }
+        .time-slot.selected {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+        .time-slot.booked {
+            background-color: #dc3545;
+            color: white;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        .time-slot.finished {
+            background-color: #6c757d;
+            color: white;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <!-- No background here (home only) -->
+    <div class="main-container">
+        <div class="container mt-4">
+            <div id="authNotice" class="alert alert-warning mt-3 d-none" role="alert"></div>
+            <!-- Service Selection Section -->
+            <div id="serviceSelection">
+                <div class="form-container">
+                    <h2 class="text-center mb-4"><i class="fas fa-calendar-check me-2"></i>Book Your Slot</h2>
+                    
+                    <div class="mb-4">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Search services..." id="serviceSearch">
+                            <button class="btn btn-outline-secondary" type="button">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <h5 class="mb-3">Available Services</h5>
+                    <div class="row" id="servicesContainer">
+                        <!-- Services will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slot Booking Section -->
+            <div id="slotBooking" style="display: none;">
+                <div class="form-container">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <a href="../index.html" class="btn btn-outline-secondary btn-sm me-2" id="backToHomeBtn">
+                                <i class="fas fa-arrow-left me-1"></i>Back
+                            </a>
+                            <h4 class="d-inline-block"><i class="fas fa-clock me-2"></i>Select Time Slot</h4>
+                        </div>
+                        <button class="btn btn-outline-secondary btn-sm" onclick="goBackToServices()">
+                            <i class="fas fa-arrow-left me-1"></i>Change Service
+                        </button>
+                    </div>
+                    
+                    <div class="selected-service-card card mb-4">
+                        <div class="card-body">
+                            <h6 id="selectedServiceName">Service Name</h6>
+                            <p class="mb-1" id="selectedServiceDesc">Service Description</p>
+                            <small class="text-muted" id="selectedServiceDocs"></small>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="bookingDate" class="form-label">Select Date</label>
+                                <input type="date" class="form-control" id="bookingDate" min="">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Select Centre</label>
+                                <select class="form-select" id="centreSelect">
+                                    <option value="">Select Centre</option>
+                                    <option value="centre1">Akshaya Centre - Trivandrum</option>
+                                    <option value="centre2">Akshaya Centre - Kochi</option>
+                                    <option value="centre3">Akshaya Centre - Kozhikode</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">Available Time Slots</label>
+                        <div class="time-slots-container" id="timeSlotsContainer">
+                            <!-- Time slots will be generated here -->
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-success" onclick="confirmBooking()" id="confirmBtn" disabled>
+                            <i class="fas fa-check me-2"></i>Confirm Booking
+                        </button>
+                        <a href="../index.html" class="btn btn-outline-secondary">
+                            <i class="fas fa-home me-2"></i>Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Auth guard for this page: redirect to login if not authenticated
+        (function() {
+            const params = new URLSearchParams(window.location.search);
+            const loggedIn = localStorage.getItem('loggedIn') === 'true';
+            if (!loggedIn) {
+                const redirect = encodeURIComponent(window.location.pathname.replace(/^\/+/, '') + window.location.search);
+                window.location.href = `login.html?redirect=${redirect}`;
+                return;
+            }
+            // Show notice if redirected via login/signup flow
+            const from = params.get('from') || params.get('redirectedFrom');
+            if (from === 'signup' || from === 'login') {
+                const notice = document.getElementById('authNotice');
+                if (notice) {
+                    notice.classList.remove('d-none');
+                    notice.textContent = from === 'signup' ? 'Registration successful. You can now book a slot.' : 'Logged in successfully.';
+                }
+            }
+        })();
+
+        // Mock services data
+        const servicesData = [
+            {
+                id: 1,
+                name: "Birth Certificate",
+                description: "Apply for new birth certificate",
+                documents: "Required: Aadhaar Card, Hospital Birth Record, Parent's ID Proof",
+                duration: "30 minutes"
+            },
+            {
+                id: 2, 
+                name: "Income Certificate",
+                description: "Apply for income certificate",
+                documents: "Required: Aadhaar Card, Ration Card, Bank Statement, Salary Certificate",
+                duration: "45 minutes"
+            },
+            {
+                id: 3,
+                name: "Caste Certificate", 
+                description: "Apply for caste certificate",
+                documents: "Required: Aadhaar Card, Existing Caste Certificate, Ration Card",
+                duration: "40 minutes"
+            },
+            {
+                id: 4,
+                name: "Domicile Certificate",
+                description: "Apply for domicile certificate", 
+                documents: "Required: Aadhaar Card, Voter ID, Electricity Bill, Property Documents",
+                duration: "35 minutes"
+            }
+        ];
+
+        let selectedService = null;
+        let selectedSlot = null;
+        let rescheduleAppId = null; // if set, we're rescheduling an existing application
+
+        // Load services on page load
+        document.addEventListener('DOMContentLoaded', function() {
+                loadServices();
+                setMinDate();
+                // Regenerate slots when date or centre changes
+                const bookingDateEl = document.getElementById('bookingDate');
+                const centreEl = document.getElementById('centreSelect');
+                if (bookingDateEl) bookingDateEl.addEventListener('change', generateTimeSlots);
+                if (centreEl) centreEl.addEventListener('change', generateTimeSlots);
+                        // Handle reschedule prefill
+                        try {
+                            const params = new URLSearchParams(window.location.search);
+                            const res = params.get('reschedule');
+                            if (res) {
+                                const apps = JSON.parse(localStorage.getItem('applications') || '[]');
+                                const app = apps.find(a => a.id === res);
+                                if (app) {
+                                    rescheduleAppId = res;
+                                    // find service by name (fallback by id)
+                                    selectedService = servicesData.find(s => s.name === app.service) || servicesData.find(s => s.id === app.serviceId);
+                                    if (selectedService) {
+                                        document.getElementById('selectedServiceName').textContent = selectedService.name;
+                                        document.getElementById('selectedServiceDesc').textContent = selectedService.description;
+                                        document.getElementById('selectedServiceDocs').textContent = selectedService.documents;
+                                        document.getElementById('serviceSelection').style.display = 'none';
+                                        document.getElementById('slotBooking').style.display = 'block';
+                                        document.getElementById('bookingDate').value = app.date;
+                                        // set centre by matching option text
+                                        const centreOptions = Array.from(document.getElementById('centreSelect').options);
+                                        const matchOpt = centreOptions.find(o => o.text === app.centre);
+                                        if (matchOpt) document.getElementById('centreSelect').value = matchOpt.value;
+                                        generateTimeSlots();
+                                        // select the previous slot if available
+                                        setTimeout(() => {
+                                            const slots = Array.from(document.querySelectorAll('.time-slot'));
+                                            const match = slots.find(s => s.textContent.trim() === app.time && !s.classList.contains('booked'));
+                                            if (match) {
+                                                match.classList.add('selected');
+                                                selectedSlot = app.time;
+                                                document.getElementById('confirmBtn').disabled = false;
+                                            }
+                                        }, 250);
+                                    }
+                                }
+                            }
+                        } catch (e) {
+                            console.warn('Reschedule handler error', e);
+                        }
+            });
+
+        function loadServices() {
+            const container = document.getElementById('servicesContainer');
+            container.innerHTML = '';
+            
+            servicesData.forEach(service => {
+                const serviceCard = `
+                    <div class="col-md-6 mb-3">
+                        <div class="card service-card h-100" onclick="selectService(${service.id})">
+                            <div class="card-body">
+                                <h5 class="card-title">${service.name}</h5>
+                                <p class="card-text">${service.description}</p>
+                                <p class="card-text"><small class="text-muted">${service.documents}</small></p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-primary">${service.duration}</span>
+                                    <i class="fas fa-chevron-right text-muted"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += serviceCard;
+            });
+        }
+
+        function setMinDate() {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const minDate = tomorrow.toISOString().split('T')[0];
+            document.getElementById('bookingDate').min = minDate;
+        }
+
+        function selectService(serviceId) {
+            selectedService = servicesData.find(service => service.id === serviceId);
+            
+            document.getElementById('selectedServiceName').textContent = selectedService.name;
+            document.getElementById('selectedServiceDesc').textContent = selectedService.description;
+            document.getElementById('selectedServiceDocs').textContent = selectedService.documents;
+            
+            document.getElementById('serviceSelection').style.display = 'none';
+            document.getElementById('slotBooking').style.display = 'block';
+            
+            generateTimeSlots();
+        }
+
+        function goBackToServices() {
+            document.getElementById('serviceSelection').style.display = 'block';
+            document.getElementById('slotBooking').style.display = 'none';
+            selectedService = null;
+            selectedSlot = null;
+        }
+
+        function generateTimeSlots() {
+            const container = document.getElementById('timeSlotsContainer');
+            container.innerHTML = '';
+
+            const bookingDateEl = document.getElementById('bookingDate');
+            const centreEl = document.getElementById('centreSelect');
+            const selectedDate = bookingDateEl ? bookingDateEl.value : '';
+            const selectedCentre = centreEl ? centreEl.value : '';
+
+            const timeSlots = [
+                '09:00 AM', '09:30 AM', '10:00 AM', '10:30 AM', 
+                '11:00 AM', '11:30 AM', '02:00 PM', '02:30 PM',
+                '03:00 PM', '03:30 PM', '04:00 PM', '04:30 PM'
+            ];
+
+            // Load existing applications to determine booked slots
+            const appsRaw = localStorage.getItem('applications');
+            const apps = appsRaw ? JSON.parse(appsRaw) : [];
+
+            const now = new Date();
+
+            timeSlots.forEach(slot => {
+                // Determine if already booked for this date + centre + time
+                let isBooked = false;
+                if (selectedDate) {
+                    isBooked = apps.some(a => a.date === selectedDate && a.time === slot && (selectedCentre === '' || a.centre === document.getElementById('centreSelect').selectedOptions[0].text));
+                }
+
+                // Determine if slot is in the past (real-time)
+                let isPast = false;
+                if (selectedDate) {
+                    const slotDateTime = parseSlotDateTime(selectedDate, slot);
+                    if (slotDateTime && slotDateTime <= now) {
+                        isPast = true;
+                    }
+                }
+
+                const slotElement = document.createElement('div');
+                slotElement.className = `time-slot ${isBooked ? 'booked' : ''} ${isPast ? 'finished' : ''}`;
+                slotElement.textContent = slot;
+
+                if (!isBooked && !isPast) {
+                    slotElement.onclick = function() {
+                        selectTimeSlot(this, slot);
+                    };
+                }
+
+                container.appendChild(slotElement);
+            });
+            // Reset selectedSlot if it's no longer available
+            if (selectedSlot) {
+                const exists = Array.from(document.querySelectorAll('.time-slot.selected')).length > 0;
+                if (!exists) {
+                    selectedSlot = null;
+                    document.getElementById('confirmBtn').disabled = true;
+                }
+            }
+        }
+
+        function parseSlotDateTime(dateStr, timeStr) {
+            // dateStr expected yyyy-mm-dd, timeStr expected like '09:30 AM'
+            try {
+                const [time, meridiem] = timeStr.split(' ');
+                const [hh, mm] = time.split(':').map(Number);
+                let hours = hh;
+                if (meridiem === 'PM' && hh !== 12) hours = hh + 12;
+                if (meridiem === 'AM' && hh === 12) hours = 0;
+                const parts = dateStr.split('-').map(Number);
+                // new Date(year, monthIndex, day, hours, minutes)
+                return new Date(parts[0], parts[1]-1, parts[2], hours, mm);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function selectTimeSlot(element, slot) {
+            // Remove selected class from all slots
+            document.querySelectorAll('.time-slot').forEach(s => {
+                s.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked slot
+            element.classList.add('selected');
+            selectedSlot = slot;
+            
+            // Enable confirm button
+            document.getElementById('confirmBtn').disabled = false;
+        }
+
+        function confirmBooking() {
+            if (selectedService && selectedSlot) {
+                const date = document.getElementById('bookingDate').value;
+                const centre = document.getElementById('centreSelect').value;
+                
+                if (!date || !centre) {
+                    alert('Please select date and centre');
+                    return;
+                }
+                
+                // Persist booking to localStorage for profile display
+                try {
+                    const user = JSON.parse(localStorage.getItem('user') || '{}');
+                    const userId = user.userId || user.id || null;
+                    if (!userId) {
+                        alert('User not found. Please login again.');
+                        window.location.href = 'login.html';
+                        return;
+                    }
+
+                    const application = {
+                        id: `${userId}_${Date.now()}`,
+                        userId: userId,
+                        service: selectedService.name,
+                        serviceId: selectedService.id,
+                        date: date,
+                        time: selectedSlot,
+                        centre: document.getElementById('centreSelect').selectedOptions[0].text,
+                        status: 'Confirmed',
+                        createdAt: new Date().toISOString()
+                    };
+
+                    let applications = [];
+                    const existing = localStorage.getItem('applications');
+                    if (existing) {
+                        applications = JSON.parse(existing);
+                    }
+                    if (rescheduleAppId) {
+                        // find and update existing application
+                        const idx = applications.findIndex(a => a.id === rescheduleAppId);
+                        if (idx !== -1) {
+                            applications[idx].service = selectedService.name;
+                            applications[idx].serviceId = selectedService.id;
+                            applications[idx].date = date;
+                            applications[idx].time = selectedSlot;
+                            applications[idx].centre = document.getElementById('centreSelect').selectedOptions[0].text;
+                            applications[idx].status = 'Confirmed';
+                            applications[idx].createdAt = new Date().toISOString();
+                            localStorage.setItem('applications', JSON.stringify(applications));
+                            alert('Booking rescheduled successfully');
+                            // clear reschedule flag and go to profile
+                            rescheduleAppId = null;
+                            window.location.href = 'profile.html';
+                            return;
+                        }
+                    }
+                    // normal new booking
+                    applications.push(application);
+                    localStorage.setItem('applications', JSON.stringify(applications));
+
+                    // Notify user via email/sms (opens mail client or sms client on supported devices)
+                    try {
+                        const userEmail = user.email || user.userEmail || '';
+                        const userPhone = user.phone || user.userPhone || '';
+                        const bookingForNotify = {
+                            id: application.id,
+                            service: application.service,
+                            date: application.date,
+                            time: application.time,
+                            centre: application.centre,
+                            userEmail: userEmail,
+                            userPhone: userPhone
+                        };
+                        if (window.notifyBooking) {
+                            // open mail client
+                            window.notifyBooking(bookingForNotify);
+                        }
+                    } catch (e) { console.warn('notify failed', e); }
+
+                    // Show non-blocking toast
+                    try { window.showToast(`Booking Confirmed: ${selectedService.name} on ${date} at ${selectedSlot}`, 'success'); } catch (e) {}
+
+                    // Also show simple alert fallback for older browsers
+                    // alert is still left commented by choice; we redirect to profile
+                    // Redirect to profile so user sees the booking
+                    window.location.href = 'profile.html';
+                    return;
+                } catch (e) {
+                    console.error('Failed to save booking', e);
+                    alert('Booking failed to save locally. Please try again.');
+                }
+            }
+        }
+
+        // Service search functionality
+        document.getElementById('serviceSearch').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const services = document.querySelectorAll('.service-card');
+            
+            services.forEach(service => {
+                const serviceText = service.textContent.toLowerCase();
+                if (serviceText.includes(searchTerm)) {
+                    service.parentElement.style.display = 'block';
+                } else {
+                    service.parentElement.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

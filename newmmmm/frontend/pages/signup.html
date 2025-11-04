@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Akshaya</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- No background here (home only) -->
+    <div class="main-container">
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="form-container">
+                        <div class="text-center mb-4">
+                            <img src="../images/logo.jpeg" alt="Akshaya Logo" class="mb-3" style="height: 60px;">
+                            <h2>Create Your Account</h2>
+                            <p class="text-muted">Join Akshaya Service Management System</p>
+                        </div>
+
+                        <div id="signupBanner" class="alert alert-info d-none" role="alert"></div>
+                        <form id="signupForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="userID" class="form-label">User ID *</label>
+                                        <input type="text" class="form-control" id="userID" placeholder="Create your User ID" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="fullName" class="form-label">Full Name *</label>
+                                        <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">+91</span>
+                                    <input type="tel" class="form-control" id="phone" placeholder="Enter your phone number" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="aadhaar" class="form-label">Aadhaar Number</label>
+                                <input type="text" class="form-control" id="aadhaar" placeholder="Enter 12-digit Aadhaar number">
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="password" class="form-label">Password *</label>
+                                        <input type="password" class="form-control" id="password" placeholder="Create password" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="confirmPassword" class="form-label">Confirm Password *</label>
+                                        <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm password" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="address" class="form-label">Address</label>
+                                <textarea class="form-control" id="address" rows="3" placeholder="Enter your address"></textarea>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="district" class="form-label">District</label>
+                                        <select class="form-select" id="district">
+                                            <option value="">Select District</option>
+                                            <option value="tvm">Thiruvananthapuram</option>
+                                            <option value="klm">Kollam</option>
+                                            <option value="pta">Pathanamthitta</option>
+                                            <option value="alp">Alappuzha</option>
+                                            <option value="ktm">Kottayam</option>
+                                            <option value="idk">Idukki</option>
+                                            <option value="ekm">Ernakulam</option>
+                                            <option value="tsr">Thrissur</option>
+                                            <option value="pkd">Palakkad</option>
+                                            <option value="mlp">Malappuram</option>
+                                            <option value="kkd">Kozhikode</option>
+                                            <option value="wyn">Wayanad</option>
+                                            <option value="knr">Kannur</option>
+                                            <option value="ksd">Kasaragod</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="pincode" class="form-label">Pincode</label>
+                                        <input type="text" class="form-control" id="pincode" placeholder="Enter pincode">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Profile Picture</label>
+                                <input type="file" class="form-control" id="profilePic" accept="image/*">
+                                <div class="form-text">Upload your profile picture (optional)</div>
+                            </div>
+
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                                <label class="form-check-label" for="agreeTerms">
+                                    I agree to the <a href="#" class="text-decoration-none">Terms of Service</a> and <a href="#" class="text-decoration-none">Privacy Policy</a>
+                                </label>
+                            </div>
+
+                            <div class="d-grid gap-2 mb-3">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-user-plus me-2"></i>Create Account
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="text-center mt-4">
+                            <p>Already have an account? <a href="login.html" class="text-decoration-none">Sign in here</a></p>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <a href="../index.html" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Home
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Show banner if we came from trying to access a protected page
+        (function() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('redirect')) {
+                const banner = document.getElementById('signupBanner');
+                banner.classList.remove('d-none');
+                banner.textContent = 'Please create an account to continue. Already registered? Go to Login.';
+                // Add quick link to login
+                const p = document.createElement('p');
+                p.className = 'mb-0';
+                const a = document.createElement('a');
+                a.href = `login.html?redirect=${encodeURIComponent(params.get('redirect'))}`;
+                a.textContent = 'Go to Login';
+                p.appendChild(a);
+                banner.appendChild(p);
+            }
+        })();
+
+        document.getElementById('signupForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Basic validation
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long!');
+                return;
+            }
+            
+            try {
+                // Show loading state
+                const submitBtn = document.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Creating Account...';
+                submitBtn.disabled = true;
+                
+                // Prepare signup data
+                const signupData = {
+                    userId: document.getElementById('userID').value,
+                    fullName: document.getElementById('fullName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    aadhaar: document.getElementById('aadhaar').value,
+                    password: password,
+                    address: document.getElementById('address').value,
+                    district: document.getElementById('district').value,
+                    pincode: document.getElementById('pincode').value
+                };
+                
+                // Call signup API
+                const response = await fetch('http://localhost:8080/api/auth/signup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(signupData)
+                });
+                
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || 'Signup failed');
+                }
+                
+                const data = await response.json();
+                
+                // Store token and user data
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('user', JSON.stringify({
+                    id: data.id,
+                    userId: data.userId,
+                    fullName: data.fullName,
+                    email: data.email,
+                    phone: data.phone
+                }));
+                localStorage.setItem('registered', 'true');
+                localStorage.setItem('loggedIn', 'true');
+                // notify header
+                window.dispatchEvent(new Event('authChanged'));
+                
+                // Redirect to profile page
+                alert('Account created successfully!');
+                window.location.href = 'profile.html';
+                
+            } catch (error) {
+                console.error('Signup error:', error);
+                // If backend failed, save user locally for demo purposes
+                try {
+                    const signupDataLocal = signupData;
+                    // Attach password for local-login fallback (WARNING: only for demo/local use)
+                    signupDataLocal.password = password;
+                    let localUsers = [];
+                    const existing = localStorage.getItem('localUsers');
+                    if (existing) {
+                        localUsers = JSON.parse(existing);
+                    }
+                    // Prevent duplicate userId/email
+                    const exists = localUsers.find(u => u.userId === signupDataLocal.userId || u.email === signupDataLocal.email || u.phone === signupDataLocal.phone);
+                    if (exists) {
+                        alert('A local account with same User ID or Email already exists. Please try logging in.');
+                    } else {
+                        // Create a simple user object
+                        const newUser = {
+                            userId: signupDataLocal.userId,
+                            fullName: signupDataLocal.fullName,
+                            email: signupDataLocal.email,
+                            phone: signupDataLocal.phone,
+                            aadhaar: signupDataLocal.aadhaar,
+                            address: signupDataLocal.address,
+                            district: signupDataLocal.district,
+                            pincode: signupDataLocal.pincode,
+                            password: signupDataLocal.password
+                        };
+                        localUsers.push(newUser);
+                        localStorage.setItem('localUsers', JSON.stringify(localUsers));
+                        // Log user in locally
+                        localStorage.setItem('user', JSON.stringify(newUser));
+                        localStorage.setItem('registered', 'true');
+                        localStorage.setItem('loggedIn', 'true');
+                        // notify header to refresh
+                        window.dispatchEvent(new Event('authChanged'));
+                        alert('Account created locally. You are now logged in.');
+                        // Honor redirect param if present
+                        const params = new URLSearchParams(window.location.search);
+                        const redirect = params.get('redirect');
+                        if (redirect) {
+                            window.location.href = decodeURIComponent(redirect);
+                        } else {
+                            window.location.href = 'profile.html';
+                        }
+                    }
+                } catch (e) {
+                    console.error('Local signup fallback failed', e);
+                    alert('Signup failed: ' + error.message);
+                }
+            } finally {
+                // Reset button state
+                const submitBtn = document.querySelector('button[type="submit"]');
+                submitBtn.innerHTML = '<i class="fas fa-user-plus me-2"></i>Create Account';
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Aadhaar number validation
+        document.getElementById('aadhaar').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 12) {
+                value = value.slice(0, 12);
+            }
+            e.target.value = value;
+        });
+
+        // Phone number validation
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 10) {
+                value = value.slice(0, 10);
+            }
+            e.target.value = value;
+        });
+    </script>
+</body>
+</html>

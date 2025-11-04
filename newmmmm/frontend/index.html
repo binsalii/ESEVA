@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Seva Portal</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Background with overlay -->
+    <div class="background-container"></div>
+    <!-- Main Content Container with white background -->
+    <div class="main-container">
+        <!-- Header Section -->
+        <header class="header-section">
+            <nav class="navbar navbar-expand-lg">
+                <div class="container-fluid">
+                    <!-- Logo -->
+                    <a class="navbar-brand" href="#">
+                        <img src="images/logo.jpeg" alt="Akshaya Logo" class="logo">
+                    </a>
+                    
+                    <!-- Service Name -->
+                    <div class="navbar-brand mx-auto">
+                        <h1 class="service-name">e-Seva Portal</h1>
+                    </div>
+                    
+                    <!-- Login/Signup / Profile -->
+                    <div class="navbar-nav" id="authArea">
+                        <a href="pages/login.html" class="btn btn-outline-light me-2" id="loginBtn">Log In</a>
+                        <a href="pages/signup.html" class="btn btn-light" id="signupBtn">Sign Up</a>
+
+                        <!-- Shown when user is logged in: dropdown on hover -->
+                        <div class="profile-dropdown ms-3" id="headerProfileWrap" style="display:none;">
+                            <div class="d-flex align-items-center text-white text-decoration-none" id="headerProfile">
+                                <img src="images/logo.jpeg" alt="Profile" class="rounded-circle me-2" id="headerProfileImg" style="width:38px;height:38px;object-fit:cover;border:2px solid rgba(255,255,255,0.6);">
+                                <span id="headerProfileName" style="font-weight:600;"></span>
+                            </div>
+                            <div class="profile-dropdown-menu" id="headerProfileMenu">
+                                <a href="#" id="headerView" class="dropdown-item">View Profile</a>
+                                <a href="#" id="headerEdit" class="dropdown-item">Edit Profile</a>
+                                <a href="#" id="headerLogout" class="dropdown-item">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Fallback top-right profile (in case navbar placement hides the element) -->
+        <div id="headerProfileFallback" style="display:none; position:absolute; right:18px; top:12px; z-index:1500;">
+            <a href="pages/profile.html" id="headerProfileFallbackLink" style="display:flex;align-items:center;text-decoration:none;color:white;">
+                <img src="images/logo.jpeg" id="headerProfileFallbackImg" style="width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,0.6);object-fit:cover;" alt="profile">
+                <span id="headerProfileFallbackName" style="color:white;margin-left:8px;font-weight:600;display:none;">User</span>
+            </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="mobile-menu-btn">
+            <button class="btn" id="mobileMenuToggle">
+                <i class="fas fa-bars fa-2x"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-content">
+                <button class="close-btn" id="closeMenu">&times;</button>
+                <a href="pages/document-fetch.html" class="mobile-menu-item">
+                    <i class="fas fa-file-download"></i> Document Fetch
+                </a>
+                <a href="pages/book-slot.html" class="mobile-menu-item" id="bookSlotMobileLink">
+                    <i class="fas fa-calendar-check"></i> Book a Slot
+                </a>
+                <a href="pages/application-track.html" class="mobile-menu-item">
+                    <i class="fas fa-tasks"></i> Application Track
+                </a>
+            </div>
+        </div>
+
+        <!-- Notifications Marquee -->
+        <div class="notification-section">
+            <div class="marquee-container bg-primary text-white">
+                <marquee behavior="scroll" direction="left" class="py-2">
+                    📢 Important: New services added for certificate applications. 📢 Schedule your slots in advance to avoid waiting. 📢
+                </marquee>
+            </div>
+        </div>
+
+        <!-- Hero Section with Description -->
+        <section id="hero" class="hero-section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="hero-content bg-white rounded shadow p-5">
+                            <h2 class="text-center mb-4">Welcome to Akshaya Centres</h2>
+                            <p class="lead">
+                                Akshaya Centres provide comprehensive citizen services through a streamlined digital platform that revolutionizes how citizens interact with government services. Our advanced Service Management System ensures efficient, transparent, and convenient delivery of various government and public services, eliminating the need for multiple visits and long waiting times. We are committed to digital transformation, making government services accessible to all citizens through user-friendly technology, secure data handling, and round-the-clock support. Our platform integrates seamlessly with various government departments, ensuring that your applications are processed quickly and your documents are delivered safely. With our innovative approach to public service delivery, we aim to bridge the gap between citizens and government, making administrative processes simpler, faster, and more reliable for everyone in the community.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services and Features Section with Background -->
+        <section class="services-features-section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="services-features-content rounded shadow p-5">
+                            <p class="lead">
+                                Our comprehensive service portfolio includes <strong>Certificate Applications</strong>, <strong>Bill Payments</strong>, <strong>Identity Updates</strong>, and <strong>Document Services</strong> to meet all your administrative needs. We provide <strong>Automated Document Requirements</strong> to streamline your application process, <strong>Online Slot Booking</strong> for convenient scheduling, <strong>Real-time Application Tracking</strong> to monitor your progress, and <strong>Secure Data Management</strong> to protect your personal information throughout your journey with us.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Create Account CTA -->
+        <section id="cta" class="cta-section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="cta-content text-center bg-light rounded p-4">
+                            <h3>Ready to Get Started?</h3>
+                            <p>Create your account to access all services and manage your applications efficiently.</p>
+                            <a href="pages/signup.html" class="btn btn-primary btn-lg">Create Your Account</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Footer -->
+        <footer id="footer" class="footer-section bg-dark text-white mt-5">
+            <div class="container py-5">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h5>Quick Navigation</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="#hero" class="text-light">Home</a></li>
+                            <li><a href="#hero" class="text-light">About</a></li>
+                            <li><a href="#footer" class="text-light">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Legal</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="pages/privacy-policy.html" class="text-light" target="_blank">Privacy Policy</a></li>
+                            <li><a href="#" class="text-light" target="_blank">Terms & Conditions</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Contact Us</h5>
+                        <address class="text-light">
+                            Akshaya Head Office<br>
+                            Trivandrum, Kerala<br>
+                            Email: support@akshaya.kerala.gov.in<br>
+                            Phone: 0471-2555555
+                        </address>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-toggle" id="sidebarToggle">
+            <div class="hamburger-lines">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <div class="sidebar-content">
+            <div class="sidebar-header">
+                <h6>Quick Links</h6>
+                <button class="close-sidebar-btn" id="closeSidebarBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="#hero" class="menu-link">
+                        <i class="fas fa-home"></i>
+                        <span class="menu-text">Home</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#cta" class="menu-link">
+                        <i class="fas fa-rocket"></i>
+                        <span class="menu-text">Get Started</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#footer" class="menu-link">
+                        <i class="fas fa-envelope"></i>
+                        <span class="menu-text">Contact</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="pages/document-fetch.html" class="menu-link">
+                        <i class="fas fa-file-download"></i>
+                        <span class="menu-text">Documents</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="pages/book-slot.html" class="menu-link" id="bookSlotSidebarLink">
+                        <i class="fas fa-calendar-check"></i>
+                        <span class="menu-text">Book Slot</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="pages/application-track.html" class="menu-link">
+                        <i class="fas fa-tasks"></i>
+                        <span class="menu-text">Track App</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>
